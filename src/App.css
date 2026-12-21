@@ -1,0 +1,265 @@
+/* ---------- Page ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem 3rem;
+  text-align: center;
+}
+
+.page header p {
+  margin: 0.4rem 0 0;
+  color: var(--text-dim);
+}
+
+.loading {
+  color: var(--text-dim);
+}
+
+.fine-print {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.primary {
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 700;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ---------- Tree ---------- */
+.tree {
+  position: relative;
+  width: min(92vw, 480px);
+  aspect-ratio: 100 / 120; /* same shape as the SVG viewBox, so slot % line up */
+}
+
+.tree-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tree-tier {
+  fill: var(--tree);
+  stroke: var(--tree-dark);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.tree-trunk {
+  fill: #6b4226;
+}
+
+.tree-star {
+  fill: var(--gold);
+}
+
+.tree-slot {
+  position: absolute;
+  width: 13%;
+  padding: 0;
+  border: none;
+  background: none;
+  transform: translate(-50%, -15%); /* hang from the cap, roughly */
+}
+
+button.tree-slot {
+  transition: transform 0.15s;
+}
+
+button.tree-slot:hover,
+button.tree-slot:focus-visible {
+  transform: translate(-50%, -15%) scale(1.12);
+}
+
+/* ---------- Ornament ---------- */
+.ornament {
+  position: relative;
+  width: 100%;
+}
+
+.ornament-cap {
+  display: block;
+  width: 26%;
+  height: 0;
+  padding-bottom: 14%;
+  margin: 0 auto -3%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #a07a1c, var(--gold), #a07a1c);
+}
+
+.ornament-ball {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ornament-color);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+.ornament-ball img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated; /* keep 128px drawings crisp when scaled up */
+}
+
+/* Glossy highlight + shading, drawn on top of the drawing */
+.ornament-ball::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.45), transparent 28%),
+    radial-gradient(circle at 50% 50%, transparent 55%, rgb(0 0 0 / 0.3));
+  pointer-events: none;
+}
+
+.ornament.is-mine .ornament-ball {
+  box-shadow: 0 0 0 2px var(--gold), 0 0 14px var(--gold);
+}
+
+.ornament-large {
+  width: min(75vw, 360px);
+}
+
+/* ---------- Overlays (editor + enlarged view) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgb(5 10 20 / 0.75);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 420px);
+  padding: 1.5rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-text);
+}
+
+.modal-card {
+  width: auto;
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.close-button {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  border: none;
+  background: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: inherit;
+}
+
+/* ---------- Editor ---------- */
+.editor-canvas-wrap {
+  width: min(70vw, 288px); /* 128px canvas shown at up to 2.25x */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ornament-color);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.15);
+}
+
+.editor-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  /* Without this, dragging a finger scrolls/zooms the page instead of drawing */
+  touch-action: none;
+}
+
+.editor-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.editor-row legend {
+  width: 100%;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7785;
+}
+
+.swatch {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgb(0 0 0 / 0.15);
+  border-radius: 50%;
+}
+
+.swatch.is-selected {
+  outline: 3px solid var(--card-text);
+  outline-offset: 2px;
+}
+
+.tool {
+  min-height: 2.5rem; /* comfortable tap target on phones */
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #cfd6dd;
+  border-radius: 0.5rem;
+  background: white;
+  color: inherit;
+}
+
+.tool.is-selected {
+  border-color: var(--card-text);
+  background: var(--card-text);
+  color: white;
+}
+
+.pen-color input {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0;
+  color: #b42318;
+}
+
+.card .fine-print {
+  color: #6b7785;
+}

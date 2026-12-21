@@ -1,0 +1,59 @@
+import { useCallback, useEffect, useState } from 'react'
+import Tree from './components/Tree.jsx'
+import OrnamentModal from './components/OrnamentModal.jsx'
+import OrnamentEditor from './components/OrnamentEditor.jsx'
+import { fetchRandomOrnaments, submitOrnament, isDemoMode } from './lib/ornaments.js'
+import './App.css'
+
+export default function App() {
+  const [ornaments, setOrnaments] = useState(null) // null = still loading
+  const [selected, setSelected] = useState(null) // ornament shown in the enlarged view
+  const [editorOpen, setEditorOpen] = useState(false)
+
+  useEffect(() => {
+    fetchRandomOrnaments().then(setOrnaments)
+  }, [])
+
+  // Stop the page behind a panel from scrolling (especially annoying on phones).
+  const panelOpen = editorOpen || selected !== null
+  useEffect(() => {
+    document.body.style.overflow = panelOpen ? 'hidden' : ''
+  }, [panelOpen])
+
+  async function handleSubmit({ color, image }) {
+    await submitOrnament({ color, image }) // throws on failure; the editor shows the error
+
+    // Display-only: swap the new ornament onto the tree. Prefer replacing a plain bauble.
+    setOrnaments((current) => {
+      const plainIndexes = current.flatMap((o, i) => (o.image ? [] : [i]))
+      const pool = plainIndexes.length ? plainIndexes : current.map((_, i) => i)
+      const index = pool[Math.floor(Math.random() * pool.length)]
+      const next = [...current]
+      next[index] = { id: `mine-${Date.now()}`, color, image, isMine: true }
+      return next
+    })
+    setEditorOpen(false)
+  }
+
+  const closeModal = useCallback(() => setSelected(null), [])
+
+  return (
+    <main className="page">
+      <header>
+        <h1>Ornament Tree</h1>
+        <p>Every ornament was drawn by someone visiting this page.</p>
+      </header>
+
+      {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
+
+      <button className="primary" onClick={() => setEditorOpen(true)}>
+        Make your own ornament
+      </button>
+
+      {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
+
+      {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={() => setEditorOpen(false)} />}
+      {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
+    </main>
+  )
+}
