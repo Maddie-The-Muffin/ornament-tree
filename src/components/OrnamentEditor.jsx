@@ -56,7 +56,6 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
   
 
   function handlePointerDown(event) {
-    // TODO: save an undo snapshot, start a new path at the pointer position
     const ctx = getCtx();
 
     console.log("hewllo!");
@@ -75,13 +74,12 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
     ctx.beginPath();
     ctx.moveTo(start.x, start.y);
     ctx.lineTo(start.x, start.y);
-    ctx.stroke();
+    ctx.stroke(); // allows for single taps to render as dots
   }
 
   function handlePointerMove(event) {
     const ctx = getCtx();
 
-    // TODO: if drawing, draw a line to the new pointer position
     const cur = getCanvasPoint(canvasRef.current, event);
     
     if (isDrawing.current) {
@@ -94,7 +92,6 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
   }
 
   function handlePointerUp(event) {
-    // TODO: stop drawing
     isDrawing.current = false;
   }
 
