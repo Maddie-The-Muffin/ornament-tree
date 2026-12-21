@@ -127,6 +127,20 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
     setSubmitting(true)
     setError(null)
     try {
+      const ctx = getCtx();
+      let transparent = true;
+      const imageData = ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+      // check every 4th value in imageData.data, as it corresponds to the alpha
+      for(let i = 3; i < imageData.data.length; i += 4) {
+        if (imageData.data[i] !== 0) {
+          transparent = false;
+          break;
+        }
+      }
+
+      if (transparent)
+        throw new Error("Oops! You can't submit a blank ornament!");
+
       // The drawing is exported as a transparent PNG; the ornament color is stored separately.
       const image = canvasRef.current.toDataURL('image/png')
       await onSubmit({ color: ornamentColor, image })
