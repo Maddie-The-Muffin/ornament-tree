@@ -6,6 +6,10 @@ import { createClient } from '@supabase/supabase-js'
 import { createHash } from 'node:crypto'
 
 const MAX_IMAGE_LENGTH = 100_000 // ~75 KB of PNG; a 128x128 drawing is usually far smaller
+const IMAGE_SIZE = 128 // must match CANVAS_SIZE in OrnamentEditor.jsx
+const DATA_URL_PREFIX = 'data:image/png;base64,'
+// Every PNG file starts with these 8 bytes, followed by the length (13) and name of its header chunk.
+const PNG_START = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex')
 const RATE_LIMIT_COUNT = 5 // submissions allowed...
 const RATE_LIMIT_WINDOW_MINUTES = 10 // ...per this many minutes, per IP
 
@@ -15,6 +19,25 @@ const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY,
 )
+
+// The data URL prefix is only a label the sender chose, so look at the bytes themselves.
+function isValidDrawing(image) {
+  if (typeof image !== 'string' || image.length > MAX_IMAGE_LENGTH) return false
+  if (!image.startsWith(DATA_URL_PREFIX)) return false
+
+  // Buffer.from silently skips characters that aren't base64, so check for them first.
+  const base64 = image.slice(DATA_URL_PREFIX.length)
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) return false
+
+  // Width and height are the two 4-byte numbers right after PNG_START.
+  const bytes = Buffer.from(base64, 'base64')
+  return (
+    bytes.length >= 24 &&
+    bytes.subarray(0, 16).equals(PNG_START) &&
+    bytes.readUInt32BE(16) === IMAGE_SIZE &&
+    bytes.readUInt32BE(20) === IMAGE_SIZE
+  )
+}
 
 function hashIp(ip) {
   // Salting means the stored hash can't be reversed by hashing every possible IP.
@@ -41,11 +64,7 @@ export default async function handler(req, res) {
   if (typeof color !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(color)) {
     return res.status(400).json({ error: 'Invalid ornament color' })
   }
-  if (
-    typeof image !== 'string' ||
-    !image.startsWith('data:image/png;base64,') ||
-    image.length > MAX_IMAGE_LENGTH
-  ) {
+  if (!isValidDrawing(image)) {
     return res.status(400).json({ error: 'Invalid drawing' })
   }
 
