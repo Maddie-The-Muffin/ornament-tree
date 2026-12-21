@@ -19,7 +19,8 @@ function getCanvasPoint(canvas, event) {
 
 export default function OrnamentEditor({ onSubmit, onClose }) {
   const canvasRef = useRef(null)
-  const snapshot = useRef([]);
+  const undoSteps = useRef([]);
+  const MAX_UNDO_SIZE = 100;
   const [ornamentColor, setOrnamentColor] = useState(ORNAMENT_COLORS[0])
   const [penColor, setPenColor] = useState('#ffffff')
   const [tool, setTool] = useState('pen') // 'pen' | 'eraser'
@@ -53,15 +54,25 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
   // ------------------------------------------------------------------
 
   const isDrawing = useRef(false);
+  const curPointer = useRef(-1);
+  const prevPoint = useRef(null);
   
 
   function handlePointerDown(event) {
+    if (isDrawing.current) // ignore additional pointer down events if already drawing
+      return;
+
+    if (event.button !== 0) // ignore right clicks
+      return;
+
     const ctx = getCtx();
 
-    console.log("hewllo!");
     event.currentTarget.setPointerCapture(event.pointerId);
     isDrawing.current = true;
-    snapshot.current.push(ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE));
+    curPointer.current = event.pointerId;
+    if (undoSteps.current.length >= MAX_UNDO_SIZE)
+      undoSteps.current.shift(); // remove the oldest undo
+    undoSteps.current.push(ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE));
 
     // set context settings;
     ctx.lineCap = "round";
@@ -71,6 +82,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
 
     // start drawing
     const start = getCanvasPoint(canvasRef.current, event);
+    prevPoint.current = start;
     ctx.beginPath();
     ctx.moveTo(start.x, start.y);
     ctx.lineTo(start.x, start.y);
@@ -78,30 +90,37 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
   }
 
   function handlePointerMove(event) {
-    const ctx = getCtx();
+    if (!isDrawing.current)
+      return;
 
-    const cur = getCanvasPoint(canvasRef.current, event);
+    if (event.pointerId !== curPointer.current) // ignore moves from other pointers
+      return;
+
+    const ctx = getCtx();
     
-    if (isDrawing.current) {
-      console.log("draw draw draw");
+      ctx.beginPath();
+      ctx.moveTo(prevPoint.current.x, prevPoint.current.y);
+      const cur = getCanvasPoint(canvasRef.current, event);
       ctx.lineTo(cur.x, cur.y);
-      ctx.moveTo(cur.x, cur.y);
-      
-      ctx.stroke();
-    }
+      ctx.stroke(); 
+      prevPoint.current = cur;
   }
 
   function handlePointerUp(event) {
+    if (event.pointerId !== curPointer.current) // ignore moves from other pointers
+      return;
+
     isDrawing.current = false;
+    curPointer.current = -1;
   }
 
   function handleUndo() {
     const ctx = getCtx();
 
-    if (snapshot.current === null || snapshot.current.length === 0)
+    if (undoSteps.current === null || undoSteps.current.length === 0)
       return;
 
-    ctx.putImageData(snapshot.current.pop(), 0, 0);
+    ctx.putImageData(undoSteps.current.pop(), 0, 0);
   }
 
   async function handleSubmit() {
