@@ -39,11 +39,18 @@ export async function submitOrnament({ color, image }) {
     return
   }
 
-  const res = await fetch('/api/submit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ color, image }),
-  })
+  let res
+  try {
+    res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ color, image }),
+    })
+  } catch {
+    // fetch only throws when no response arrives at all (offline, dropped connection).
+    // HTTP errors like 429 or 500 don't throw; they're handled below.
+    throw new Error("Couldn't reach the server. Check your connection and try again.")
+  }
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
