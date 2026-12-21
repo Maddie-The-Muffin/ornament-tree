@@ -43,3 +43,6 @@ grant execute on function public.random_ornaments(int) to anon, authenticated;
 
 -- Inserts happen only from /api/submit (a Vercel serverless function) using the
 -- service_role key, which bypasses RLS. That key must never reach the browser.
+-- Newer Supabase projects don't grant table access to roles automatically,
+-- so give service_role (and only service_role) access explicitly.
+grant all on public.ornaments to service_role;
