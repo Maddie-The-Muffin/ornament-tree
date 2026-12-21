@@ -19,11 +19,14 @@ function getCanvasPoint(canvas, event) {
 
 export default function OrnamentEditor({ onSubmit, onClose }) {
   const canvasRef = useRef(null)
+  const snapshot = useRef([]);
   const [ornamentColor, setOrnamentColor] = useState(ORNAMENT_COLORS[0])
   const [penColor, setPenColor] = useState('#ffffff')
   const [tool, setTool] = useState('pen') // 'pen' | 'eraser'
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
+
+  const getCtx = () => canvasRef.current.getContext('2d');
 
   // ------------------------------------------------------------------
   // 🎨 YOUR PART: the drawing logic. Everything below the TODOs is wired
@@ -49,20 +52,59 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
   //   - A single tap with no movement should still leave a dot.
   // ------------------------------------------------------------------
 
+  const isDrawing = useRef(false);
+  
+
   function handlePointerDown(event) {
     // TODO: save an undo snapshot, start a new path at the pointer position
+    const ctx = getCtx();
+
+    console.log("hewllo!");
+    event.currentTarget.setPointerCapture(event.pointerId);
+    isDrawing.current = true;
+    snapshot.current.push(ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE));
+
+    // set context settings;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = 4;
+    ctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
+
+    // start drawing
+    const start = getCanvasPoint(canvasRef.current, event);
+    ctx.beginPath();
+    ctx.moveTo(start.x, start.y);
+    ctx.lineTo(start.x, start.y);
+    ctx.stroke();
   }
 
   function handlePointerMove(event) {
+    const ctx = getCtx();
+
     // TODO: if drawing, draw a line to the new pointer position
+    const cur = getCanvasPoint(canvasRef.current, event);
+    
+    if (isDrawing.current) {
+      console.log("draw draw draw");
+      ctx.lineTo(cur.x, cur.y);
+      ctx.moveTo(cur.x, cur.y);
+      
+      ctx.stroke();
+    }
   }
 
   function handlePointerUp(event) {
     // TODO: stop drawing
+    isDrawing.current = false;
   }
 
   function handleUndo() {
-    // TODO: restore the most recent snapshot (if there is one)
+    const ctx = getCtx();
+
+    if (snapshot.current === null || snapshot.current.length === 0)
+      return;
+
+    ctx.putImageData(snapshot.current.pop(), 0, 0);
   }
 
   async function handleSubmit() {
