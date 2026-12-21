@@ -4,11 +4,13 @@ import OrnamentModal from './components/OrnamentModal.jsx'
 import OrnamentEditor from './components/OrnamentEditor.jsx'
 import { fetchRandomOrnaments, submitOrnament, isDemoMode } from './lib/ornaments.js'
 import './App.css'
+import CloseModal from './components/CloseModal.jsx'
 
 export default function App() {
   const [ornaments, setOrnaments] = useState(null) // null = still loading
   const [selected, setSelected] = useState(null) // ornament shown in the enlarged view
   const [editorOpen, setEditorOpen] = useState(false)
+  const [closeCheckOpen, setCloseCheckOpen] = useState(false);
 
   useEffect(() => {
     fetchRandomOrnaments().then(setOrnaments)
@@ -36,6 +38,10 @@ export default function App() {
   }
 
   const closeModal = useCallback(() => setSelected(null), [])
+  const closeCloseDialog = () => {
+    setCloseCheckOpen(false);
+    setEditorOpen(false);
+  }
 
   return (
     <main className="page">
@@ -52,8 +58,9 @@ export default function App() {
 
       {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
 
-      {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={() => setEditorOpen(false)} />}
+      {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={() => setCloseCheckOpen(true)} />}
       {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
+      { closeCheckOpen && <CloseModal onClose={closeCloseDialog} />}
     </main>
   )
 }
