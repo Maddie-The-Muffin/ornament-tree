@@ -5,12 +5,14 @@ import OrnamentEditor from './components/OrnamentEditor.jsx'
 import { fetchRandomOrnaments, submitOrnament, isDemoMode } from './lib/ornaments.js'
 import './App.css'
 import CloseModal from './components/CloseModal.jsx'
+import ThankYouModal from './components/ThankYouModal.jsx'
 
 export default function App() {
   const [ornaments, setOrnaments] = useState(null) // null = still loading
   const [selected, setSelected] = useState(null) // ornament shown in the enlarged view
   const [editorOpen, setEditorOpen] = useState(false)
   const [closeCheckOpen, setCloseCheckOpen] = useState(false); // the "are you sure you want to exit the editor" modal
+  const [thankYouOpen, setThankYouOpen] = useState(false);
 
   useEffect(() => {
     fetchRandomOrnaments().then(setOrnaments)
@@ -34,7 +36,8 @@ export default function App() {
       next[index] = { id: `mine-${Date.now()}`, color, image, isMine: true }
       return next
     })
-    setEditorOpen(false)
+    setEditorOpen(false);
+    setThankYouOpen(true);
   }
 
   const closeModal = useCallback(() => setSelected(null), [])
@@ -78,6 +81,7 @@ export default function App() {
       {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={handleEditorClose} />}
       {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
       { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
+      { thankYouOpen && <ThankYouModal onClose={() => setThankYouOpen(false)} /> }
     </main>
   )
 }
