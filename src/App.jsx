@@ -63,8 +63,9 @@ export default function App() {
   return (
     <main className="page">
       <header>
-        <h1>Ornament Tree</h1>
+        <h1>Christmas Communitree</h1>
         <p>Every ornament was drawn by someone visiting this page.</p>
+        <p>Add your own by pressing "Make your own ornament" below!</p>
       </header>
 
       {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
@@ -82,6 +83,10 @@ export default function App() {
       {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
       { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
       { thankYouOpen && <ThankYouModal onClose={() => setThankYouOpen(false)} /> }
+
+      <footer>
+        <p>&copy; {new Date().getFullYear()} Built by <a href="https://maddietavares.dev">Madilyn Tavares.</a> </p>
+      </footer>
     </main>
   )
 }
