@@ -267,7 +267,16 @@ button.tree-slot:focus-visible {
 /* snow */
 .snow {
   position: fixed;
+  overflow: hidden;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, white 0%, transparent 70%);
 }
