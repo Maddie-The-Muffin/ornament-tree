@@ -6,6 +6,7 @@ import { fetchRandomOrnaments, submitOrnament, isDemoMode } from './lib/ornament
 import './App.css'
 import CloseModal from './components/CloseModal.jsx'
 import ThankYouModal from './components/ThankYouModal.jsx'
+import Snow from './components/Snow.jsx'
 
 export default function App() {
   const [ornaments, setOrnaments] = useState(null) // null = still loading
@@ -62,6 +63,7 @@ export default function App() {
 
   return (
     <main className="page">
+      <Snow />
       <header>
         <h1>Christmas Communitree</h1>
         <p>Every ornament was drawn by someone visiting this page.</p>

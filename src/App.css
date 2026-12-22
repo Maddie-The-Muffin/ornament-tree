@@ -263,3 +263,11 @@ button.tree-slot:focus-visible {
 .card .fine-print {
   color: #6b7785;
 }
+
+/* snow */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
