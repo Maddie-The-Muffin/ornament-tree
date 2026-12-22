@@ -3,6 +3,8 @@ import { useRef, useState } from 'react'
 export const CANVAS_SIZE = 128 // the drawing's real resolution, in pixels
 
 const ORNAMENT_COLORS = ['#c0392b', '#d4a017', '#2e86c1', '#8e44ad', '#16a085', '#e67e22', '#ecf0f1', '#2c3e50']
+const MAX_UNDO_SIZE = 100;
+const PEN_SIZES = [2, 4, 6];
 
 /**
  * Converts a pointer event's screen position into canvas pixel coordinates.
@@ -20,9 +22,9 @@ function getCanvasPoint(canvas, event) {
 export default function OrnamentEditor({ onSubmit, onClose }) {
   const canvasRef = useRef(null)
   const undoSteps = useRef([]);
-  const MAX_UNDO_SIZE = 100;
   const [ornamentColor, setOrnamentColor] = useState(ORNAMENT_COLORS[0])
   const [penColor, setPenColor] = useState('#ffffff')
+  const [penSize, setPenSize] = useState(PEN_SIZES[0]);
   const [tool, setTool] = useState('pen') // 'pen' | 'eraser'
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
@@ -83,7 +85,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
     // set context settings;
     ctx.lineCap = "round";
     ctx.strokeStyle = penColor;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = penSize;
     ctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
 
     // start drawing
@@ -219,6 +221,8 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
           <button className={`tool ${tool === 'eraser' ? 'is-selected' : ''}`} onClick={() => setTool('eraser')}>
             🧽 Eraser
           </button>
+          {PEN_SIZES.map(size => (<button className={`tool ${penSize === size ? 'is-selected' : ''}`} onClick={() => setPenSize(size)}>{size}</button>))}
+
           <button className="tool" onClick={handleUndo}>↶ Undo</button>
           <button className="tool" onClick={handleClear}>Clear</button>
         </fieldset>
