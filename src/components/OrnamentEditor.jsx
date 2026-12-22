@@ -56,6 +56,13 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
   const isDrawing = useRef(false);
   const curPointer = useRef(-1);
   const prevPoint = useRef(null);
+
+  function addUndoStep() {
+    const ctx = getCtx();
+    if (undoSteps.current.length >= MAX_UNDO_SIZE)
+      undoSteps.current.shift(); // remove the oldest undo
+    undoSteps.current.push(ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE));
+  }
   
 
   function handlePointerDown(event) {
@@ -70,9 +77,8 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
     event.currentTarget.setPointerCapture(event.pointerId);
     isDrawing.current = true;
     curPointer.current = event.pointerId;
-    if (undoSteps.current.length >= MAX_UNDO_SIZE)
-      undoSteps.current.shift(); // remove the oldest undo
-    undoSteps.current.push(ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE));
+    
+    addUndoStep();
 
     // set context settings;
     ctx.lineCap = "round";
@@ -121,6 +127,14 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
       return;
 
     ctx.putImageData(undoSteps.current.pop(), 0, 0);
+  }
+
+  function handleClear() {
+    const ctx = getCtx();
+
+    addUndoStep();
+    
+    ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
   }
 
   async function handleSubmit() {
@@ -194,6 +208,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
             🧽 Eraser
           </button>
           <button className="tool" onClick={handleUndo}>↶ Undo</button>
+          <button className="tool" onClick={handleClear}>Clear</button>
         </fieldset>
 
         {error && <p className="error">{error}</p>}
