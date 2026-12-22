@@ -137,11 +137,8 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
     ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
   }
 
-  async function handleSubmit() {
-    setSubmitting(true)
-    setError(null)
-    try {
-      const ctx = getCtx();
+  function isTransparent() {
+    const ctx = getCtx();
       let transparent = true;
       const imageData = ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE);
       // check every 4th value in imageData.data, as it corresponds to the alpha
@@ -152,7 +149,16 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
         }
       }
 
-      if (transparent)
+      return transparent;
+  }
+
+  async function handleSubmit() {
+    setSubmitting(true)
+    setError(null)
+    try {
+      
+
+      if (isTransparent())
         throw new Error("Oops! You can't submit a blank ornament!");
 
       // The drawing is exported as a transparent PNG; the ornament color is stored separately.
@@ -164,10 +170,16 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
     }
   }
 
+  function handleClose() {
+    // on close is a function that takes a bool to check if the canvaas is transparent or not
+    // to decide whether to show the "are you sure you wanna exit" modal
+    onClose(isTransparent());
+  }
+
   return (
     <div className="overlay">
       <div className="card editor-card" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-        <button className="close-button" onClick={onClose} aria-label="Close">×</button>
+        <button className="close-button" onClick={handleClose} aria-label="Close">×</button>
         <h2 id="editor-title">Design your ornament</h2>
 
         <div className="editor-canvas-wrap" style={{ '--ornament-color': ornamentColor }}>

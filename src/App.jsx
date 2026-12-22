@@ -38,6 +38,17 @@ export default function App() {
   }
 
   const closeModal = useCallback(() => setSelected(null), [])
+
+  const handleEditorClose = (isTransparent) => {
+    console.log("transparent? " + isTransparent);
+    if (isTransparent) {
+      setEditorOpen(false);
+    }
+    else {
+      setCloseCheckOpen(true);
+    }
+  }
+
   const closeCloseDialog = () => {
     setCloseCheckOpen(false);
     setEditorOpen(false);
@@ -62,7 +73,7 @@ export default function App() {
 
       {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
 
-      {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={() => setCloseCheckOpen(true)} />}
+      {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={handleEditorClose} />}
       {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
       { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
     </main>
