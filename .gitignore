@@ -26,3 +26,6 @@ dist-ssr
 # Vercel + env
 .vercel
 .env
+
+# Local-only moderation tool
+moderation/
