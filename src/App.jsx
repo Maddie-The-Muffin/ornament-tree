@@ -10,7 +10,7 @@ export default function App() {
   const [ornaments, setOrnaments] = useState(null) // null = still loading
   const [selected, setSelected] = useState(null) // ornament shown in the enlarged view
   const [editorOpen, setEditorOpen] = useState(false)
-  const [closeCheckOpen, setCloseCheckOpen] = useState(false);
+  const [closeCheckOpen, setCloseCheckOpen] = useState(false); // the "are you sure you want to exit the editor" modal
 
   useEffect(() => {
     fetchRandomOrnaments().then(setOrnaments)
@@ -40,7 +40,6 @@ export default function App() {
   const closeModal = useCallback(() => setSelected(null), [])
 
   const handleEditorClose = (isTransparent) => {
-    console.log("transparent? " + isTransparent);
     if (isTransparent) {
       setEditorOpen(false);
     }
@@ -69,6 +68,9 @@ export default function App() {
 
       <button className="primary" onClick={() => setEditorOpen(true)}>
         Make your own ornament
+      </button>
+      <button className="primary" onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
+        See more ornaments
       </button>
 
       {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
