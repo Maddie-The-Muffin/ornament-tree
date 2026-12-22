@@ -43,6 +43,10 @@ export default function App() {
     setEditorOpen(false);
   }
 
+  const returnToEditor = () => {
+    setCloseCheckOpen(false);
+  }
+
   return (
     <main className="page">
       <header>
@@ -60,7 +64,7 @@ export default function App() {
 
       {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={() => setCloseCheckOpen(true)} />}
       {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
-      { closeCheckOpen && <CloseModal onClose={closeCloseDialog} />}
+      { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
     </main>
   )
 }
