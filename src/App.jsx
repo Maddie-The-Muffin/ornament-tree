@@ -7,6 +7,7 @@ import './App.css'
 import CloseModal from './components/CloseModal.jsx'
 import ThankYouModal from './components/ThankYouModal.jsx'
 import Snow from './components/Snow.jsx'
+import Footer from './components/Footer.jsx';
 
 const year = new Date().getFullYear();
 
@@ -66,33 +67,34 @@ export default function App() {
   
 
   return (
-    <main className="page">
-      <Snow />
-      <header>
-        <h1>Christmas Communitree</h1>
-        <p>Every ornament was drawn by someone visiting this page.</p>
-        <p>Add your own by pressing "Make your own ornament" below!</p>
-      </header>
+    <>
+      <main className="page">
+        <Snow />
+        <header>
+          <h1>Christmas Communitree</h1>
+          <p>Every ornament was drawn by someone visiting this page.</p>
+          <p>Add your own by pressing "Make your own ornament" below!</p>
+        </header>
 
-      {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
+        {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
 
-      <button className="primary" onClick={() => setEditorOpen(true)}>
-        Make your own ornament
-      </button>
-      <button className="primary" onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
-        See more ornaments
-      </button>
+        <button className="primary" onClick={() => setEditorOpen(true)}>
+          Make your own ornament
+        </button>
+        <button className="primary" onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
+          See more ornaments
+        </button>
 
-      {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
+        {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
 
-      {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={handleEditorClose} />}
-      {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
-      { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
-      { thankYouOpen && <ThankYouModal onClose={() => setThankYouOpen(false)} /> }
+        {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={handleEditorClose} />}
+        {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
+        { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
+        { thankYouOpen && <ThankYouModal onClose={() => setThankYouOpen(false)} /> }
 
-      <footer>
-        <p>&copy; {year} Built by <a href="https://maddietavares.dev">Madilyn Tavares.</a> </p>
-      </footer>
-    </main>
+        
+      </main>
+      <Footer />
+    </>
   )
 }
