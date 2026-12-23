@@ -8,6 +8,8 @@ import CloseModal from './components/CloseModal.jsx'
 import ThankYouModal from './components/ThankYouModal.jsx'
 import Snow from './components/Snow.jsx'
 
+const year = new Date().getFullYear();
+
 export default function App() {
   const [ornaments, setOrnaments] = useState(null) // null = still loading
   const [selected, setSelected] = useState(null) // ornament shown in the enlarged view
@@ -61,6 +63,8 @@ export default function App() {
     setCloseCheckOpen(false);
   }
 
+  
+
   return (
     <main className="page">
       <Snow />
@@ -87,7 +91,7 @@ export default function App() {
       { thankYouOpen && <ThankYouModal onClose={() => setThankYouOpen(false)} /> }
 
       <footer>
-        <p>&copy; {new Date().getFullYear()} Built by <a href="https://maddietavares.dev">Madilyn Tavares.</a> </p>
+        <p>&copy; {year} Built by <a href="https://maddietavares.dev">Madilyn Tavares.</a> </p>
       </footer>
     </main>
   )
