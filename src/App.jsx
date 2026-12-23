@@ -8,6 +8,7 @@ import CloseModal from './components/CloseModal.jsx'
 import ThankYouModal from './components/ThankYouModal.jsx'
 import Snow from './components/Snow.jsx'
 import Footer from './components/Footer.jsx';
+import OrnamentButton from './components/OrnamentButton.jsx'
 
 const year = new Date().getFullYear();
 
@@ -78,12 +79,21 @@ export default function App() {
 
         {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
 
-        <button className="primary" onClick={() => setEditorOpen(true)}>
-          Make your own ornament
-        </button>
-        <button className="primary" onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
-          See more ornaments
-        </button>
+        <div className='actions'>
+          <button className='ornament-button' onClick={() => setEditorOpen(true)}>
+            <OrnamentButton accentText='Design an ornament' />
+          </button>
+          <button className='ornament-button' onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
+            <OrnamentButton accentText='See more ornaments' />
+          </button>
+          {/* 
+          <button className="primary" onClick={() => setEditorOpen(true)}>
+            Make your own ornament
+          </button>
+          <button className="primary" onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
+            See more ornaments
+          </button>*/}
+        </div>
 
         {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
 

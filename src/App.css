@@ -35,6 +35,34 @@ h1 {
   color: var(--text-dim);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.ornament-button {
+  width: clamp(100px, 25vw, 150px);
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.ornament-button p {
+  color: var(--text-dim);
+  font-weight: bold;
+}
+
+.ornament-button svg:hover {
+  fill: var(--faded-gold);
+  stroke: var(--faded-gold);
+}
+
+.ornament-button:active {
+  transform: translateY(5px);
+}
+
 .primary {
   padding: 0.8rem 1.6rem;
   border: none;
