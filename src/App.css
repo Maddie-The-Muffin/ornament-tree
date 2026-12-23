@@ -13,6 +13,12 @@
   color: var(--text-dim);
 }
 
+h1 {
+  font-family: "Berkshire Swash", cursive;
+  font-weight: 400;
+  font-size: 3rem;
+}
+
 .loading {
   color: var(--text-dim);
 }
