@@ -505,3 +505,19 @@ button.tree-slot:focus-visible {
     width: auto;
   }
 }
+
+  /* Laptop-height screens: smaller buttons leave more room for the tree */
+@media (width >= 900px) and (700px <= height < 1000px) {
+  .ornament-button {
+    width: auto; /* fits the label on one line */
+  }
+
+  .ornament-button-wrapper {
+    width: 80px;
+    margin-inline: auto;
+  }
+
+  .ornament-button p {
+    margin-block: 0.25rem 0;
+  }
+}
