@@ -13,12 +13,26 @@ import OrnamentButton from './components/OrnamentButton.jsx'
 import pencilIcon from "./assets/pencil-svgrepo-com.svg";
 import refreshIcon from "./assets/refresh-svgrepo-com.svg";
 
+const SNOW_KEY = 'snow-enabled'
+
+// Use the visitor's saved choice; otherwise snow is on unless their device asks for reduced motion.
+function getInitialSnow() {
+  try {
+    const saved = localStorage.getItem(SNOW_KEY)
+    if (saved !== null) return saved === 'true'
+  } catch {
+    // Storage can be blocked by browser settings; fall through to the default.
+  }
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 export default function App() {
   const [ornaments, setOrnaments] = useState(null) // null = still loading
   const [selected, setSelected] = useState(null) // ornament shown in the enlarged view
   const [editorOpen, setEditorOpen] = useState(false)
   const [closeCheckOpen, setCloseCheckOpen] = useState(false); // the "are you sure you want to exit the editor" modal
   const [thankYouOpen, setThankYouOpen] = useState(false);
+  const [snowEnabled, setSnowEnabled] = useState(getInitialSnow)
 
   useEffect(() => {
     fetchRandomOrnaments().then(setOrnaments)
@@ -46,6 +60,16 @@ export default function App() {
     setThankYouOpen(true);
   }
 
+  function toggleSnow() {
+    const next = !snowEnabled
+    setSnowEnabled(next)
+    try {
+      localStorage.setItem(SNOW_KEY, String(next))
+    } catch {
+      // Not saved, but the toggle still works for this visit.
+    }
+  }
+
   const closeModal = useCallback(() => setSelected(null), [])
 
   const handleEditorClose = (isTransparent) => {
@@ -71,8 +95,17 @@ export default function App() {
   return (
     <>
       <main className="page">
-        {/* TODO: add toggle so users can toggle off the snow if they desire */}
-        <Snow />
+        {snowEnabled && <Snow />}
+        <button
+          type="button"
+          className="snow-toggle"
+          aria-label="Snowfall"
+          aria-pressed={snowEnabled}
+          title={snowEnabled ? 'Turn snow off' : 'Turn snow on'}
+          onClick={toggleSnow}
+        >
+          <span aria-hidden="true">{'\u2744\uFE0E'}</span>
+        </button>
         <header>
           <h1>Christmas Communitree</h1>
           <p>Every ornament was drawn by someone visiting this page.</p>

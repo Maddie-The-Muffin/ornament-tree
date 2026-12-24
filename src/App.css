@@ -413,9 +413,34 @@ button.tree-slot:focus-visible {
   100% { transform: translate(0%, 100vh) }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .snow {
-    display: none;
+.snow-toggle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.snow-toggle[aria-pressed='false'] {
+  border-style: dashed;
+  color: var(--text-dim);
+}
+
+.snow-toggle[aria-pressed='false'] span {
+  opacity: 0.4;
+}
+
+/* Keep the one-line title clear of the toggle (on phones it wraps, so there's room) */
+@media (width >= 480px) {
+  .page header {
+    padding-inline: 2.5rem;
   }
 }
 
