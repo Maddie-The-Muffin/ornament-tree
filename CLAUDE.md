@@ -28,6 +28,7 @@ With no `VITE_SUPABASE_*` env vars, the app runs in **demo mode**: plain baubles
 - `src/App.jsx`: page state. Loads ornaments, opens the editor and the enlarged view, and swaps a submitted ornament onto the tree (prefers replacing a plain bauble). Also holds the snow on/off choice and renders Vercel's `<Analytics />`. There's no router: every "screen" is a modal toggled by state.
 - `src/components/Tree.jsx`: SVG tree (viewBox `0 0 100 120`) and the `SLOTS` hanging positions, in viewBox units.
 - `src/components/Ornament.jsx`: one bauble. The base color comes from CSS var `--ornament-color`; the drawing is an `<img>` on top, shown with `image-rendering: pixelated`.
+- `src/components/Modal.jsx`: shared wrapper for every pop-up, built on the native `<dialog>` and `showModal()` (keeps focus inside, returns it on close). Handles Escape in both `onKeyDown` and `onCancel`, because browsers can ignore `preventDefault()` on repeated cancel events. Pass `closeOnBackdrop` to close on a background click, and an `aria-label` or `aria-labelledby`. Don't use `autoFocus` inside it; that breaks returning focus. In `App.jsx`, `CloseModal` must stay above `OrnamentEditor` for the same reason.
 - `src/components/OrnamentModal.jsx`: enlarged view (Escape, ×, or a background click closes it).
 - `src/components/OrnamentEditor.jsx`: drawing panel. Pen, pen sizes, eraser, pen color, undo, clear, ornament color, submit.
 - `src/components/CloseModal.jsx`: "are you sure?" prompt when closing the editor, shown only if something has been drawn.
