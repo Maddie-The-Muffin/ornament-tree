@@ -1,6 +1,6 @@
 const year = new Date().getFullYear();
 
-function Footer() {
+function Footer({ onOpenPrivacy }) {
     return (
         <footer>
             <svg
@@ -26,7 +26,7 @@ function Footer() {
                 
 
             </svg>
-            <p className="footer-text">&copy; {year} | Built by <a href="https://maddietavares.dev">Madilyn Tavares</a></p>
+            <p className="footer-text">&copy; {year} | Built by <a href="https://maddietavares.dev">Madilyn Tavares</a> | <button type="button" className="link-button" onClick={onOpenPrivacy}>Privacy Policy</button></p>
         </footer>
     )
 }

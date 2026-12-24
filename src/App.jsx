@@ -6,6 +6,7 @@ import { fetchRandomOrnaments, submitOrnament, isDemoMode } from './lib/ornament
 import './App.css'
 import CloseModal from './components/CloseModal.jsx'
 import ThankYouModal from './components/ThankYouModal.jsx'
+import PrivacyModal from './components/PrivacyModal.jsx'
 import Snow from './components/Snow.jsx'
 import Footer from './components/Footer.jsx';
 import OrnamentButton from './components/OrnamentButton.jsx'
@@ -32,6 +33,7 @@ export default function App() {
   const [editorOpen, setEditorOpen] = useState(false)
   const [closeCheckOpen, setCloseCheckOpen] = useState(false); // the "are you sure you want to exit the editor" modal
   const [thankYouOpen, setThankYouOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [snowEnabled, setSnowEnabled] = useState(getInitialSnow)
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export default function App() {
   }, [])
 
   // Stop the page behind a panel from scrolling (especially annoying on phones).
-  const panelOpen = editorOpen || selected !== null
+  const panelOpen = editorOpen || selected !== null || privacyOpen
   useEffect(() => {
     document.body.style.overflow = panelOpen ? 'hidden' : ''
   }, [panelOpen])
@@ -71,6 +73,7 @@ export default function App() {
   }
 
   const closeModal = useCallback(() => setSelected(null), [])
+  const closePrivacy = useCallback(() => setPrivacyOpen(false), [])
 
   const handleEditorClose = (isTransparent) => {
     if (isTransparent) {
@@ -135,10 +138,11 @@ export default function App() {
         {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
         { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
         { thankYouOpen && <ThankYouModal onClose={() => setThankYouOpen(false)} /> }
+        {privacyOpen && <PrivacyModal onClose={closePrivacy} />}
 
         
       </main>
-      <Footer />
+      <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
     </>
   )
 }

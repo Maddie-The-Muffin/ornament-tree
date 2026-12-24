@@ -136,8 +136,17 @@ footer {
   text-align: center;
 }
 
-.footer-text a {
+.footer-text a,
+.link-button {
   color: var(--dark-gold)
+}
+
+/* A button that looks like a link (it opens a panel instead of going to a page) */
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  text-decoration: underline;
 }
 
 /* ---------- Tree ---------- */
@@ -294,6 +303,35 @@ button.tree-slot:focus-visible {
 
 .thankyou-wrapper p {
   padding-block: 0.5rem;
+}
+
+/* ---------- Privacy policy ---------- */
+.privacy-card {
+  width: min(100%, 640px);
+}
+
+.privacy-text {
+  width: 100%;
+  text-align: left;
+  font-family: "Cantarell", Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.privacy-text h3 {
+  margin: 1.5rem 0 0;
+}
+
+.privacy-text p,
+.privacy-text ul {
+  margin-block: 0.5rem;
+}
+
+.privacy-text ul {
+  padding-left: 1.25rem;
+}
+
+.privacy-text a {
+  color: var(--dark-gold);
 }
 
 /* ---------- Editor ---------- */
