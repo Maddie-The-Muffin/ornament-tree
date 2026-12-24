@@ -72,12 +72,6 @@ p {
   display: block;
 }
 
-/* todo: only hover when not disabled */
-.ornament-button:not(:disabled):hover svg {
-  fill: var(--faded-gold);
-  stroke: var(--faded-gold);
-}
-
 .ornament-button:active {
   transform: translateY(5px);
 }
@@ -102,10 +96,6 @@ p {
   background: var(--gold);
   color: var(--night);
   font-weight: 700;
-}
-
-.primary:hover {
-  background: var(--faded-gold);
 }
 
 .primary:disabled {
@@ -191,7 +181,6 @@ button.tree-slot {
   transition: transform 0.15s;
 }
 
-button.tree-slot:hover,
 button.tree-slot:focus-visible {
   transform: translate(-50%, -15%) scale(1.12);
 }
@@ -531,5 +520,21 @@ button.tree-slot:focus-visible {
 
   .ornament-button p {
     margin-block: 0.25rem 0;
+  }
+}
+
+/* show hover style only on devices that can hover */
+@media (hover: hover) {
+  .ornament-button:not(:disabled):hover svg {
+    fill: var(--faded-gold);
+    stroke: var(--faded-gold);
+  }
+
+  .primary:hover {
+    background: var(--faded-gold);
+  }
+
+  button.tree-slot:hover {
+    transform: translate(-50%, -15%) scale(1.12);
   }
 }
