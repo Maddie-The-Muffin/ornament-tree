@@ -41,30 +41,6 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
 
   const getCtx = () => canvasRef.current.getContext('2d');
 
-  // ------------------------------------------------------------------
-  // 🎨 YOUR PART: the drawing logic. Everything below the TODOs is wired
-  // up to the canvas and buttons already; it just doesn't do anything yet.
-  //
-  // Useful pieces:
-  //   const ctx = canvasRef.current.getContext('2d')
-  //   getCanvasPoint(canvasRef.current, event) -> { x, y } in canvas pixels
-  //   ctx.beginPath(), ctx.moveTo(x, y), ctx.lineTo(x, y), ctx.stroke()
-  //   ctx.lineWidth, ctx.lineCap = 'round', ctx.strokeStyle = penColor
-  //   Eraser: ctx.globalCompositeOperation = 'destination-out'
-  //           (and 'source-over' for the pen). This makes erased pixels
-  //           transparent, so the ornament color shows through.
-  //   Undo:   ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE) to snapshot,
-  //           ctx.putImageData(snapshot, 0, 0) to restore.
-  //
-  // Hints:
-  //   - Track "is the pointer down?" in a useRef, not useState: it changes on
-  //     every move event and nothing needs to re-render because of it.
-  //   - Call event.currentTarget.setPointerCapture(event.pointerId) in
-  //     pointerdown so the stroke continues if the finger leaves the canvas.
-  //   - Take an undo snapshot at the START of each stroke (in pointerdown).
-  //   - A single tap with no movement should still leave a dot.
-  // ------------------------------------------------------------------
-
   const isDrawing = useRef(false);
   const curPointer = useRef(-1);
   const prevPoint = useRef(null);
@@ -264,6 +240,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
           {submitting ? 'Hanging it up…' : 'Submit'}
         </button>
         <p className="fine-print">Once submitted, ornaments can't be edited or retrieved.</p>
+        <p className='fine-print'>All ornaments go through a moderation process before being globally displayed.</p>
       </Modal>
   )
 }
