@@ -20,6 +20,20 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY,
 )
 
+// A PNG is an 8-byte signature followed by chunks: length (4 bytes), name (4), data, checksum (4).
+// An "acTL" chunk makes it animated, which could hide a second picture from moderation.
+// Walk the chunks instead of searching for the text, which could appear in pixel data by chance.
+function isStillPng(bytes) {
+  let offset = 8
+  while (offset + 12 <= bytes.length) {
+    const name = bytes.toString('latin1', offset + 4, offset + 8)
+    if (name === 'acTL') return false
+    offset += 12 + bytes.readUInt32BE(offset)
+    if (name === 'IEND') return offset === bytes.length // nothing may follow the last chunk
+  }
+  return false // cut short or malformed
+}
+
 // The data URL prefix is only a label the sender chose, so look at the bytes themselves.
 function isValidDrawing(image) {
   if (typeof image !== 'string' || image.length > MAX_IMAGE_LENGTH) return false
@@ -35,7 +49,8 @@ function isValidDrawing(image) {
     bytes.length >= 24 &&
     bytes.subarray(0, 16).equals(PNG_START) &&
     bytes.readUInt32BE(16) === IMAGE_SIZE &&
-    bytes.readUInt32BE(20) === IMAGE_SIZE
+    bytes.readUInt32BE(20) === IMAGE_SIZE &&
+    isStillPng(bytes)
   )
 }
 
