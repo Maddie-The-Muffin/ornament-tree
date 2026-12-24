@@ -38,9 +38,17 @@ export default function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [snowEnabled, setSnowEnabled] = useState(getInitialSnow)
 
+  const handleOrnamentRequest = (res) => {
+    if (res.success)
+      setOrnaments(res.ornaments);
+    else 
+      setOrnaments((current) => current === null ? res.ornaments : current);
+  }
+
   useEffect(() => {
-    fetchRandomOrnaments().then(setOrnaments)
+    fetchRandomOrnaments().then(handleOrnamentRequest)
   }, [])
+  
 
   // Stop the page behind a panel from scrolling (especially annoying on phones).
   const panelOpen = editorOpen || selected !== null || privacyOpen
@@ -123,7 +131,7 @@ export default function App() {
           <button className='ornament-button' disabled={!ornaments} onClick={() => setEditorOpen(true)}>
             <OrnamentButton accentText='Design an ornament' iconPath={pencilIcon}/>
           </button>
-          <button className='ornament-button' disabled={!ornaments} onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
+          <button className='ornament-button' disabled={!ornaments} onClick={() => fetchRandomOrnaments().then(handleOrnamentRequest)}>
             <OrnamentButton accentText='See more ornaments' iconPath={refreshIcon} />
           </button>
           {/* 

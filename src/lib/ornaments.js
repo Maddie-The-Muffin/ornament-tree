@@ -20,16 +20,20 @@ function plainOrnament(i) {
 /** Returns exactly SLOT_COUNT ornaments: random approved ones, topped up with plain ones. */
 export async function fetchRandomOrnaments() {
   let ornaments = []
+  let success = false;
 
   if (!isDemoMode) {
     // Calls the random_ornaments() Postgres function from supabase/schema.sql
     const { data, error } = await supabase.rpc('random_ornaments', { n: SLOT_COUNT })
     if (error) console.error('Failed to load ornaments:', error)
-    else ornaments = data
+    else {
+      ornaments = data; 
+      success = true;
+    }
   }
 
   while (ornaments.length < SLOT_COUNT) ornaments.push(plainOrnament(ornaments.length))
-  return ornaments
+  return { ornaments, success }
 }
 
 /** Sends a new ornament to /api/submit. Throws an Error with a friendly message on failure. */
