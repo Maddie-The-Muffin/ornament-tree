@@ -71,7 +71,3 @@ npx vercel dev
 New ornaments arrive with `approved = false`. In Supabase, **Table Editor → ornaments**, click an image cell to check it, then tick `approved`. To remove something later, untick it or delete the row.
 
 I use a small local-only tool for this (`moderation/`), which is purposefully gitignored to keep the moderation private.
-
-## TODO
-
-- [ ] Test drawing on a real phone
