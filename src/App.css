@@ -63,6 +63,7 @@ h1 {
   display: block;
 }
 
+/* todo: only hover when not disabled */
 .ornament-button:hover svg {
   fill: var(--faded-gold);
   stroke: var(--faded-gold);
@@ -70,6 +71,11 @@ h1 {
 
 .ornament-button:active {
   transform: translateY(5px);
+}
+
+.ornament-button:disabled svg, .ornament-button:disabled img {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .button-icon {

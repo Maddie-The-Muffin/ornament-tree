@@ -81,10 +81,10 @@ export default function App() {
 
         {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
         <div className='actions'>
-          <button className='ornament-button' onClick={() => setEditorOpen(true)}>
+          <button className='ornament-button' disabled={!ornaments} onClick={() => setEditorOpen(true)}>
             <OrnamentButton accentText='Design an ornament' iconPath={pencilIcon}/>
           </button>
-          <button className='ornament-button' onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
+          <button className='ornament-button' disabled={!ornaments} onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
             <OrnamentButton accentText='See more ornaments' iconPath={refreshIcon} />
           </button>
           {/* 
