@@ -284,6 +284,10 @@ button.tree-slot:focus-visible {
   justify-content: center;
 }
 
+.thankyou-wrapper p {
+  padding-block: 0.5rem;
+}
+
 /* ---------- Editor ---------- */
 .editor-canvas-wrap {
   width: min(70vw, 288px); /* 128px canvas shown at up to 2.25x */
@@ -404,6 +408,12 @@ button.tree-slot:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .snow {
     display: none;
+  }
+}
+
+@media (width >= 744px) {
+  .thankyou-wrapper {
+    max-width: clamp(33dvw, 45dvw, 55dvw);
   }
 }
 
