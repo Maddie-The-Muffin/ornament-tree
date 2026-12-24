@@ -384,7 +384,7 @@ button.tree-slot:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #6b7785;
+  color: #5f6b78;
 }
 
 .swatch {
@@ -435,7 +435,7 @@ button.tree-slot:focus-visible {
 }
 
 .card .fine-print {
-  color: #6b7785;
+  color: #5f6b78;
 }
 
 /* snow */

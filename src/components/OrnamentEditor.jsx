@@ -3,7 +3,16 @@ import Modal from './Modal';
 
 export const CANVAS_SIZE = 128 // the drawing's real resolution, in pixels
 
-const ORNAMENT_COLORS = ['#c0392b', '#d4a017', '#2e86c1', '#8e44ad', '#16a085', '#e67e22', '#ecf0f1', '#2c3e50']
+const ORNAMENT_COLORS = [
+  { name: 'Red', value: '#c0392b' },
+  { name: 'Yellow', value: '#d4a017' },
+  { name: 'Blue', value: '#2e86c1' },
+  { name: 'Purple', value: '#8e44ad' },
+  { name: 'Green', value: '#16a085' },
+  { name: 'Orange', value: '#e67e22' },
+  { name: 'White', value: '#ecf0f1' },
+  { name: 'Dark Gray', value: '#2c3e50' },
+];
 const MAX_UNDO_SIZE = 100;
 const PEN_SIZES = [2, 4, 6];
 
@@ -23,7 +32,7 @@ function getCanvasPoint(canvas, event) {
 export default function OrnamentEditor({ onSubmit, onClose }) {
   const canvasRef = useRef(null)
   const undoSteps = useRef([]);
-  const [ornamentColor, setOrnamentColor] = useState(ORNAMENT_COLORS[0])
+  const [ornamentColor, setOrnamentColor] = useState(ORNAMENT_COLORS[0].value)
   const [penColor, setPenColor] = useState('#ffffff')
   const [penSize, setPenSize] = useState(PEN_SIZES[0]);
   const [tool, setTool] = useState('pen') // 'pen' | 'eraser'
@@ -194,31 +203,35 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
+            role="img"
+            aria-label="Ornament drawing canvas"
           />
         </div>
 
         <fieldset className="editor-row">
           <legend>Ornament color</legend>
+          {/* c = { name: 'string', value: '#rgbhex' } */}
           {ORNAMENT_COLORS.map((c) => (
             <button
-              key={c}
-              className={`swatch ${c === ornamentColor ? 'is-selected' : ''}`}
-              style={{ background: c }}
-              onClick={() => setOrnamentColor(c)}
-              aria-label={`Ornament color ${c}`}
+              key={c.name}
+              className={`swatch ${c.value === ornamentColor ? 'is-selected' : ''}`}
+              style={{ background: c.value }}
+              onClick={() => setOrnamentColor(c.value)}
+              aria-label={`Ornament color ${c.name}`}
+              aria-pressed={c.value === ornamentColor}
             />
           ))}
         </fieldset>
 
         <fieldset className="editor-row">
           <legend>Tools</legend>
-          <button className={`tool ${tool === 'pen' ? 'is-selected' : ''}`} onClick={() => setTool('pen')}>
+          <button className={`tool ${tool === 'pen' ? 'is-selected' : ''}`} onClick={() => setTool('pen')} aria-pressed={tool ==='pen'}>
             ✏️ Pen
           </button>
           <label className="pen-color" title="Pen color">
             <input type="color" value={penColor} onChange={(e) => setPenColor(e.target.value)} />
           </label>
-          <button className={`tool ${tool === 'eraser' ? 'is-selected' : ''}`} onClick={() => setTool('eraser')}>
+          <button className={`tool ${tool === 'eraser' ? 'is-selected' : ''}`} onClick={() => setTool('eraser')} aria-pressed={tool === 'eraser'}>
             🧽 Eraser
           </button>
         </fieldset>
@@ -227,7 +240,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
           <legend>Pen size</legend>
           {/* add circles to size buttons to show the radius of the pen stroke */}
           {PEN_SIZES.map(size => 
-            (<button className={`tool ${penSize === size ? 'is-selected' : ''}`} onClick={() => setPenSize(size)} key={size} aria-label={`Size: ${size}`}>
+            (<button className={`tool ${penSize === size ? 'is-selected' : ''}`} onClick={() => setPenSize(size)} key={size} aria-label={`Size: ${size}`} aria-pressed={penSize === size}>
               <svg
                 viewBox={`0 0 ${PEN_SIZES[PEN_SIZES.length - 1] * 2} ${PEN_SIZES[PEN_SIZES.length - 1] * 2}`}
                 xmlns="http://www.w3.org/2000/svg"
@@ -245,7 +258,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
           <button className="tool" onClick={handleClear}>Clear</button>
         </fieldset>
 
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
 
         <button className="primary" onClick={handleSubmit} disabled={submitting}>
           {submitting ? 'Hanging it up…' : 'Submit'}

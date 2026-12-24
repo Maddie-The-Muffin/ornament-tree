@@ -38,7 +38,7 @@ export default function Tree({ ornaments, onSelect }) {
             className="tree-slot"
             style={style}
             onClick={() => onSelect(ornament)}
-            aria-label="View ornament"
+            aria-label={`View ornament ${i + 1} of ${ornaments.length}`}
           >
             <Ornament ornament={ornament} className={ornament.isMine ? 'is-mine' : ''} />
           </button>
