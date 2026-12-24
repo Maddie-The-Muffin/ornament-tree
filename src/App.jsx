@@ -114,7 +114,7 @@ export default function App() {
         <header>
           <h1>Christmas Communitree</h1>
           <p>Every ornament was drawn by someone visiting this page.</p>
-          <p>Add your own by pressing "Make your own ornament" below!</p>
+          <p>Add your own by pressing "Design an ornament" below!</p>
         </header>
 
         {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
