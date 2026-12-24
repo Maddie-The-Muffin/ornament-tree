@@ -13,7 +13,7 @@
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
-  background: radial-gradient(ellipse at top, var(--night-light), var(--night) 70%) fixed;
+  background: radial-gradient(ellipse at top, var(--night-light), var(--night) 70%) fixed no-repeat var(--night);
   -webkit-font-smoothing: antialiased;
 }
 
