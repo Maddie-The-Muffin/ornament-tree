@@ -100,6 +100,10 @@ h2 {
   font-weight: 700;
 }
 
+.primary:hover {
+  background: var(--faded-gold);
+}
+
 .primary:disabled {
   opacity: 0.6;
   cursor: wait;
@@ -258,6 +262,10 @@ button.tree-slot:focus-visible {
   padding: 2.5rem 1.5rem 1.5rem;
 }
 
+.modal-card p {
+  margin-block: 0;
+}
+
 .close-button {
   position: absolute;
   top: 0.4rem;
@@ -267,6 +275,13 @@ button.tree-slot:focus-visible {
   font-size: 1.8rem;
   line-height: 1;
   color: inherit;
+}
+
+.close-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* ---------- Editor ---------- */
