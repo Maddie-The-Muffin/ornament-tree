@@ -73,7 +73,7 @@ p {
 }
 
 /* todo: only hover when not disabled */
-.ornament-button:hover svg {
+.ornament-button:not(:disabled):hover svg {
   fill: var(--faded-gold);
   stroke: var(--faded-gold);
 }
