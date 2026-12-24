@@ -25,6 +25,11 @@ h1 {
   font-size: 3rem;
 }
 
+h2 {
+  font-family: "Berkshire Swash", cursive;
+  font-weight: 400;
+}
+
 .loading {
   color: var(--text-dim);
 }
@@ -330,6 +335,12 @@ button.tree-slot:focus-visible {
   border-color: var(--card-text);
   background: var(--card-text);
   color: white;
+}
+
+.tool svg {
+  display: block;
+  position: relative;
+  width: 1rem;
 }
 
 .pen-color input {

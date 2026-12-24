@@ -198,7 +198,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
         </div>
 
         <fieldset className="editor-row">
-          <legend>Ornament</legend>
+          <legend>Ornament color</legend>
           {ORNAMENT_COLORS.map((c) => (
             <button
               key={c}
@@ -221,8 +221,26 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
           <button className={`tool ${tool === 'eraser' ? 'is-selected' : ''}`} onClick={() => setTool('eraser')}>
             🧽 Eraser
           </button>
-          {PEN_SIZES.map(size => (<button className={`tool ${penSize === size ? 'is-selected' : ''}`} onClick={() => setPenSize(size)}>{size}</button>))}
+        </fieldset>
 
+        <fieldset className='editor-row'>
+          <legend>Pen size</legend>
+          {/* add circles to size buttons to show the radius of the pen stroke */}
+          {PEN_SIZES.map(size => 
+            (<button className={`tool ${penSize === size ? 'is-selected' : ''}`} onClick={() => setPenSize(size)} key={size} aria-label={`Size: ${size}`}>
+              <svg
+                viewBox={`0 0 ${PEN_SIZES[PEN_SIZES.length - 1] * 2} ${PEN_SIZES[PEN_SIZES.length - 1] * 2}`}
+                xmlns="http://www.w3.org/2000/svg"
+                fill={ penSize !== size ? 'var(--card-text)' : 'white' }
+                preserveAspectRatio='xMidYMin meet'>
+                  <ellipse cx={PEN_SIZES[PEN_SIZES.length - 1]} cy={PEN_SIZES[PEN_SIZES.length - 1]} ry={size} rx={size} />
+              </svg>
+            </button>
+          ))}
+        </fieldset>
+
+        <fieldset className='editor-row'>
+          <legend>Canvas tools</legend>
           <button className="tool" onClick={handleUndo}>↶ Undo</button>
           <button className="tool" onClick={handleClear}>Clear</button>
         </fieldset>
