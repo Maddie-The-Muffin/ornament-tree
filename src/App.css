@@ -30,6 +30,10 @@ h2 {
   font-weight: 400;
 }
 
+p {
+  font-family: "Cantarell", Arial, Helvetica, sans-serif;
+}
+
 .loading {
   color: var(--text-dim);
 }
@@ -61,7 +65,7 @@ h2 {
 
 .ornament-button p {
   color: var(--text-dim);
-  font-weight: bold;
+  font-weight: 700; /* cantarell bold weight is 700 */
 }
 
 .ornament-button svg {
@@ -124,12 +128,16 @@ footer {
 
 .footer-text {
   position: absolute;
-  color: darkblue;
+  color: var(--night);
   bottom: 1rem;
   left: 0;
   right: 0;
   margin: 0;
   text-align: center;
+}
+
+.footer-text a {
+  color: var(--dark-gold)
 }
 
 /* ---------- Tree ---------- */
