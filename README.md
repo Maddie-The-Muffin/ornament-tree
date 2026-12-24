@@ -1,8 +1,8 @@
-# Ornament Tree 🎄
+# Christmas Communitree 🎄
 
 A Christmas tree decorated with ornaments drawn by visitors. Draw one, submit it, and it joins the tree.
 
-**Stack:** React (Vite) · Supabase (Postgres) · Vercel (hosting + one serverless function)
+**Stack:** React (Vite) · Supabase (Postgres) · Vercel (hosting + one serverless function + Web Analytics)
 
 ## How it fits together
 
@@ -14,7 +14,7 @@ Browser (React)
                  ├─ rate limits by hashed IP
                  └─ inserts into Supabase           (secret service_role key)
                                        ↓
-                 You approve it in the Supabase Table Editor → it can appear on the tree
+                 You approve it → it can appear on the tree
 ```
 
 The browser can never write to the database directly, and it never sees unapproved ornaments.
@@ -25,10 +25,17 @@ The browser can never write to the database directly, and it never sees unapprov
 | `src/components/Tree.jsx` | SVG tree + the 10 hanging positions |
 | `src/components/Ornament.jsx` | One bauble (color + drawing + shine) |
 | `src/components/OrnamentModal.jsx` | Enlarged view |
-| `src/components/OrnamentEditor.jsx` | The drawing panel. **The drawing logic is yours to write (see the TODOs).** |
+| `src/components/OrnamentEditor.jsx` | The drawing panel: pen, pen sizes, eraser, colors, undo, clear |
+| `src/components/CloseModal.jsx` | "Are you sure?" prompt before discarding a drawing |
+| `src/components/ThankYouModal.jsx` | Shown after submitting |
+| `src/components/PrivacyModal.jsx` | Privacy policy, opened from the footer |
+| `src/components/Footer.jsx` | Snowy ground and footer links |
+| `src/components/OrnamentButton.jsx` | The ornament-shaped main buttons |
+| `src/components/Snow.jsx` | Falling snow (can be turned off) |
 | `src/lib/ornaments.js` | Fetch/submit helpers; falls back to demo mode without env vars |
 | `api/submit.js` | Serverless endpoint that saves a submission |
 | `supabase/schema.sql` | Table, security rules, and the random-pick function |
+| `public/404.html` | Standalone "Page not found" page, served by Vercel for unknown URLs |
 
 ## Run it locally
 
@@ -37,7 +44,7 @@ npm install
 npm run dev
 ```
 
-With no `.env.local`, the app runs in **demo mode**: plain baubles, and submitting doesn't save anything. That's enough to build the drawing canvas.
+With no `.env.local`, the app runs in **demo mode**: plain baubles, and submitting doesn't save anything. That's enough to try out drawing.
 
 ## Set up Supabase (~15 min)
 
@@ -63,10 +70,8 @@ npx vercel dev
 
 New ornaments arrive with `approved = false`. In Supabase, **Table Editor → ornaments**, click an image cell to check it, then tick `approved`. To remove something later, untick it or delete the row.
 
-## Your TODO list
+I use a small local-only tool for this (`moderation/`), which is purposefully gitignored to keep the moderation private.
 
-- [ ] Drawing: pen, eraser, pen color, undo (`OrnamentEditor.jsx`)
-- [ ] Pick a pen size (maybe a small/medium/large toggle)
+## TODO
+
 - [ ] Test drawing on a real phone
-- [ ] Set up Supabase + deploy
-- [ ] Stretch: a "Clear" button, falling snow, a nicer tree
