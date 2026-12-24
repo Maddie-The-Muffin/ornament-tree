@@ -49,18 +49,35 @@ h1 {
   background: none;
 }
 
+.ornament-button-wrapper {
+  display: block;
+  position: relative;
+}
+
 .ornament-button p {
   color: var(--text-dim);
   font-weight: bold;
 }
 
-.ornament-button svg:hover {
+.ornament-button svg {
+  display: block;
+}
+
+.ornament-button:hover svg {
   fill: var(--faded-gold);
   stroke: var(--faded-gold);
 }
 
 .ornament-button:active {
   transform: translateY(5px);
+}
+
+.button-icon {
+  position: absolute;
+  width: 35%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .primary {

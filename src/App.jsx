@@ -10,7 +10,8 @@ import Snow from './components/Snow.jsx'
 import Footer from './components/Footer.jsx';
 import OrnamentButton from './components/OrnamentButton.jsx'
 
-const year = new Date().getFullYear();
+import pencilIcon from "./assets/pencil-svgrepo-com.svg";
+import refreshIcon from "./assets/refresh-svgrepo-com.svg";
 
 export default function App() {
   const [ornaments, setOrnaments] = useState(null) // null = still loading
@@ -70,6 +71,7 @@ export default function App() {
   return (
     <>
       <main className="page">
+        {/* TODO: add toggle so users can toggle off the snow if they desire */}
         <Snow />
         <header>
           <h1>Christmas Communitree</h1>
@@ -78,13 +80,12 @@ export default function App() {
         </header>
 
         {ornaments ? <Tree ornaments={ornaments} onSelect={setSelected} /> : <p className="loading">Fetching ornaments…</p>}
-
         <div className='actions'>
           <button className='ornament-button' onClick={() => setEditorOpen(true)}>
-            <OrnamentButton accentText='Design an ornament' />
+            <OrnamentButton accentText='Design an ornament' iconPath={pencilIcon}/>
           </button>
           <button className='ornament-button' onClick={() => fetchRandomOrnaments().then(setOrnaments)}>
-            <OrnamentButton accentText='See more ornaments' />
+            <OrnamentButton accentText='See more ornaments' iconPath={refreshIcon} />
           </button>
           {/* 
           <button className="primary" onClick={() => setEditorOpen(true)}>
