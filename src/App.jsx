@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/react'
+
 import { useCallback, useEffect, useState } from 'react'
 import Tree from './components/Tree.jsx'
 import OrnamentModal from './components/OrnamentModal.jsx'
@@ -143,6 +145,7 @@ export default function App() {
         
       </main>
       <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
+      <Analytics />
     </>
   )
 }
