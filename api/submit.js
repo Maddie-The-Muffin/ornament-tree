@@ -10,7 +10,7 @@ const IMAGE_SIZE = 128 // must match CANVAS_SIZE in OrnamentEditor.jsx
 const DATA_URL_PREFIX = 'data:image/png;base64,'
 // Every PNG file starts with these 8 bytes, followed by the length (13) and name of its header chunk.
 const PNG_START = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex')
-const RATE_LIMIT_COUNT = 5 // submissions allowed...
+const RATE_LIMIT_COUNT = 20 // submissions allowed...
 const RATE_LIMIT_WINDOW_MINUTES = 10 // ...per this many minutes, per IP
 
 // These come from Vercel's Environment Variables (or .env.local with `vercel dev`).
