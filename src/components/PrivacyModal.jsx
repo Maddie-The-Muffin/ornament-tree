@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import Modal from './Modal'
 
 // Keep this in step with what the site really does. If you change what's stored,
 // add a third-party service, or start deleting things on a schedule, update the
@@ -6,23 +6,15 @@ import { useEffect } from 'react'
 const LAST_UPDATED = 'December 24, 2026'
 
 export default function PrivacyModal({ onClose }) {
-  // Close on Escape
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
 
   return (
-    <div className="overlay" onClick={onClose}>
-      <div
-        className="card modal-card privacy-card"
-        role="dialog"
-        aria-modal="true"
+      <Modal
+        className="modal-card privacy-card"
         aria-labelledby="privacy-title"
-        onClick={(e) => e.stopPropagation()}
+        closeOnBackdrop
+        onClose={onClose}
       >
-        <button className="close-button" onClick={onClose} aria-label="Close" autoFocus>×</button>
+        <button className="close-button" onClick={onClose} aria-label="Close">×</button>
         <div className="privacy-text">
           <h2 id="privacy-title">Privacy Policy</h2>
           <p className="fine-print">Last updated: {LAST_UPDATED}</p>
@@ -104,7 +96,6 @@ export default function PrivacyModal({ onClose }) {
         </div>
         {/* The × has scrolled out of view by the time you reach the end */}
         <button className="primary" onClick={onClose}>Close</button>
-      </div>
-    </div>
+      </Modal>
   )
 }

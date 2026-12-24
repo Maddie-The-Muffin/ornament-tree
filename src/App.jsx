@@ -60,6 +60,7 @@ export default function App() {
       next[index] = { id: `mine-${Date.now()}`, color, image, isMine: true }
       return next
     })
+    setCloseCheckOpen(false);
     setEditorOpen(false);
     setThankYouOpen(true);
   }
@@ -136,9 +137,9 @@ export default function App() {
 
         {isDemoMode && <p className="fine-print">Demo mode: Supabase isn't configured, so nothing is saved.</p>}
 
+        { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
         {editorOpen && <OrnamentEditor onSubmit={handleSubmit} onClose={handleEditorClose} />}
         {selected && <OrnamentModal ornament={selected} onClose={closeModal} />}
-        { closeCheckOpen && <CloseModal onConfirm={closeCloseDialog} onGoBack={returnToEditor} />}
         { thankYouOpen && <ThankYouModal onClose={() => setThankYouOpen(false)} /> }
         {privacyOpen && <PrivacyModal onClose={closePrivacy} />}
 

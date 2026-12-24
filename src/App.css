@@ -259,6 +259,18 @@ button.tree-slot:focus-visible {
   padding: 1rem;
   overflow-y: auto;
   background: rgb(5 10 20 / 0.75);
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  color: inherit;
+}
+
+.overlay::backdrop {
+  background: none;
 }
 
 .card {

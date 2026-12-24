@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import Modal from './Modal';
 
 export const CANVAS_SIZE = 128 // the drawing's real resolution, in pixels
 
@@ -179,8 +180,7 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
   }
 
   return (
-    <div className="overlay">
-      <div className="card editor-card" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <Modal className="editor-card" onClose={handleClose} aria-labelledby="editor-title">
         <button className="close-button" onClick={handleClose} aria-label="Close">×</button>
         <h2 id="editor-title">Design your ornament</h2>
 
@@ -251,7 +251,6 @@ export default function OrnamentEditor({ onSubmit, onClose }) {
           {submitting ? 'Hanging it up…' : 'Submit'}
         </button>
         <p className="fine-print">Once submitted, ornaments can't be edited or retrieved.</p>
-      </div>
-    </div>
+      </Modal>
   )
 }
